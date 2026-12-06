@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Regenerate board/viaframe/linux.config from linux.fragment (run after changing the fragment or the kernel version): tinyconfig + fragment, resolved by olddefconfig.
+# Regenerate board/mallory/linux.config from linux.fragment (run after changing the fragment or the kernel version): tinyconfig + fragment, resolved by olddefconfig.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 WORK=${1:-$HOME/vm-image-build}
 BR=$WORK/buildroot-2026.02.3
-BOARD=$HERE/br2-external/board/viaframe
+BOARD=$HERE/br2-external/board/mallory
 cd "$BR"
 [ -s "$BOARD/linux.config" ] || : > "$BOARD/linux.config"
-make O="$WORK/build" BR2_EXTERNAL="$HERE/br2-external" viaframe_v86_defconfig
+make O="$WORK/build" BR2_EXTERNAL="$HERE/br2-external" mallory_v86_defconfig
 make O="$WORK/build" BR2_EXTERNAL="$HERE/br2-external" linux-extract
 K=$(ls -d "$WORK"/build/build/linux-[0-9]* | head -1)
 cd "$K"

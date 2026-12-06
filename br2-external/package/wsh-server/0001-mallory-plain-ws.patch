@@ -6,7 +6,7 @@ index 9ef427d..339666b 100644
      #[arg(long)]
      key: Option<String>,
  
-+    /// viaframe: serve plain WebSocket (no TLS, no WebTransport, no certificate) on this loopback
++    /// mallory: serve plain WebSocket (no TLS, no WebTransport, no certificate) on this loopback
 +    /// address (ip:port) and nothing else. For a machine whose only link to its operator is a byte
 +    /// pipe that something local bridges to this socket; require `[server] seal_session = "require"`.
 +    #[arg(long, value_name = "ADDR")]
@@ -19,7 +19,7 @@ index 9ef427d..339666b 100644
          "starting wsh-server"
      );
  
-+    // viaframe's plain mode: a loopback address only, no certificate at all.
++    // mallory's plain mode: a loopback address only, no certificate at all.
 +    let plain_ws: Option<std::net::SocketAddr> = match cli.plain_ws.as_deref() {
 +        None => None,
 +        Some(text) => match text.parse::<std::net::SocketAddr>() {
@@ -49,7 +49,7 @@ index 9ef427d..339666b 100644
 -        Err(e) => {
 -            error!(error = %e, "failed to load TLS config");
 -            std::process::exit(1);
-+    // viaframe: no TLS means the session itself must carry the protection: sealed, and bound to the host key.
++    // mallory: no TLS means the session itself must carry the protection: sealed, and bound to the host key.
 +    if plain_ws.is_some()
 +        && (server_config.seal_session != config::SealSession::Require
 +            || !server_config.require_channel_binding)
@@ -75,7 +75,7 @@ index 9ef427d..339666b 100644
          }
      };
  
-+    // viaframe: the agent that starts this server reads the host key's fingerprint from this line.
++    // mallory: the agent that starts this server reads the host key's fingerprint from this line.
 +    if plain_ws.is_some() {
 +        match wsh_server.host_fingerprint() {
 +            Some(fp) => {
@@ -116,7 +116,7 @@ index 34f343c..018b49a 100644
      /// Start listening on both WebTransport and WebSocket.
 -    pub async fn run(self, tls_config: Arc<rustls::ServerConfig>) -> WshResult<()> {
 +    ///
-+    /// With `plain_ws` set (viaframe's `--plain-ws ADDR`, a loopback address) the server does no TLS and no
++    /// With `plain_ws` set (mallory's `--plain-ws ADDR`, a loopback address) the server does no TLS and no
 +    /// WebTransport: it serves WebSocket on that address and nothing else.
 +    pub async fn run(
 +        self,
@@ -173,7 +173,7 @@ index a460f50..f42e683 100644
  /// path into the wsh Envelope protocol, a guest's WISP tunnel, or an
  /// external WISP reverse-connect bridge request (#38 Phase 2).
 +///
-+/// `tls_config` is `None` only for viaframe's `--plain-ws` mode (a loopback-only listener that serves a
++/// `tls_config` is `None` only for mallory's `--plain-ws` mode (a loopback-only listener that serves a
 +/// byte pipe to the page); the caller has already checked that `bind_addr` is a loopback address.
  pub async fn start_listener(
      bind_addr: SocketAddr,

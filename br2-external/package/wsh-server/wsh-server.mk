@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-# The Rust workspace's tag (`rust-v0.18.0`). The patch is viaframe's single change (vm-image/README in the sources archive): `--plain-ws ADDR`.
+# The Rust workspace's tag (`rust-v0.18.0`). The patch is mallory's single change (vm-image/README in the sources archive): `--plain-ws ADDR`.
 WSH_SERVER_VERSION = rust-v0.18.0
 WSH_SERVER_SITE = $(call github,johnhenry,wsh,$(WSH_SERVER_VERSION))
 WSH_SERVER_SUBDIR = crates/wsh-server

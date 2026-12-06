@@ -1,2 +1,2 @@
 
-include $(sort $(wildcard $(BR2_EXTERNAL_VIAFRAME_PATH)/package/*/*.mk))
+include $(sort $(wildcard $(BR2_EXTERNAL_MALLORY_PATH)/package/*/*.mk))
